@@ -29,7 +29,7 @@ Type a command in the bar at the bottom and press **Enter**.
 | Key | What it does |
 | --- | --- |
 | **F1** | Show this help screen |
-| **Shift+Tab** | Toggle focus between NOTES editor and CMD bar |
+| **Shift+Tab** | Toggle focus between EDITOR and CMD bar |
 
 ## Commands
 
@@ -149,7 +149,7 @@ class NotesApp(App):
         with Vertical():
             with Horizontal(id="panels"):
                 editor = TextArea.code_editor("", language="markdown")
-                editor.border_title = "▸ NOTES"
+                editor.border_title = "▸ EDITOR"
                 yield editor
                 preview = Markdown("")
                 preview.border_title = "▸ PREVIEW"
@@ -211,7 +211,7 @@ class NotesApp(App):
             command_bar.focus()
 
     def on_key(self, event: events.Key) -> None:
-        """Shift+Tab from anywhere toggles NOTES ↔ CMD."""
+        """Shift+Tab from anywhere toggles EDITOR ↔ CMD."""
         if event.key == "shift+tab":
             event.stop()
             event.prevent_default()
